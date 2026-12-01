@@ -1,5 +1,5 @@
 """
-SnailBot EKF estimator, written to match the class EKF equations:
+SnailBot EKF estimator (taken from group member):
 
   (1) x̂_{k|k-1} = f_k( x̂_{k-1|k-1}, u_{k-1}, 0 )
   (2) P_{k|k-1} = A'_{k-1} P_{k-1|k-1} A'_{k-1}^T + E'_{k-1} Q_{k-1} E'_{k-1}^T
@@ -27,11 +27,7 @@ Estimator 2 - motor off (region C): HOLDING-FORCE EKF
     f:  x1_k = x1 - dt x1/tau1,  x2_k = x2 - dt x2/tau2,  others constant  (+ noise)
     h:  y = Finf - x1 - x2 + v
     -> sustained adhesion Finf [N], settling times tau1, tau2 [s]
-
-Usage:  python ekf_estimator.py                 (uses the .xlsx file next to this script,
-                                                 prints results and saves figures to ekf_plots/)
-        python ekf_estimator.py data.xlsx       (a specific file)
-        python ekf_estimator.py --no-plots      (results only)
+    
 """
 
 import sys
