@@ -1,8 +1,6 @@
 """
-SnailBot pressure / adhesion model  (separate graph)
 
-Uses the formulas from the MAE 278 proposal "Adhesive Parameter Estimation on
-Gastropod Locomotion":
+Uses the formulas from the MAE 278 proposal:
 
     foot shape          z(x,t)   = A sin( x/q - w t )         (2*pi*q = helix pitch)
     motor speed         w        = N * pi / 30                (N in RPM)

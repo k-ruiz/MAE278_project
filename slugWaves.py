@@ -1,22 +1,3 @@
-"""
-2D slug / snail pedal-wave pump.
-
-The body is a rectangle whose bottom edge (the foot) carries a travelling
-sine wave running from tail to head:
-  * The TAIL is always flat on the substrate -> sealed, nothing gets in.
-  * Toward the head the wave amplitude grows, and the very front of the foot
-    has a permanent OPENING (a lip lifted off the ground).
-  * Every wave trough touches the substrate (y = 0), so each pocket of
-    fluid/air between two troughs is sealed off and gets carried forward
-    with the wave, then squeezed out through the front opening.
-
-Blue = fluid in the pockets. Dots = tracer particles riding in the pockets;
-they only ever move forward and leave through the head opening.
-
-Run:  python slug_wave.py            -> live animation window
-      python slug_wave.py --save     -> also writes slug_wave.gif
-"""
-
 import argparse
 import numpy as np
 import matplotlib.pyplot as plt
