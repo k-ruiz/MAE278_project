@@ -1,44 +1,9 @@
-"""
-
-Uses the formulas from the MAE 278 proposal:
-
-    foot shape          z(x,t)   = A sin( x/q - w t )         (2*pi*q = helix pitch)
-    motor speed         w        = N * pi / 30                (N in RPM)
-    mass-point velocity v_x(x,t) = -(1/q) A h w cos( x/q - w t )   (h = foot thickness)
-    state dynamics      z''      = -w^2 z
-
-Geometry (proposal Fig. 2): the substrate sits at z = -A, so every trough of
-the wave touches it. Gap under the foot:  g(x,t) = A + z(x,t) = A (1 + sin(...)).
-The skirt (depth d_s) closes off both ends.
-
-Pressure mechanism (proposal p.2): the wave carries sealed pockets of trapped
-fluid from back to front. At the FRONT, the skirt acts as a one-way valve: a
-pocket that is squeezed above ambient pushes fluid out past the skirt, which
-reseals behind it. At the BACK the skirt is sealed, so a newly forming pocket
-gets nothing from outside. Repeating this leaves the pockets below ambient
-pressure -> adhesive (suction) force.
-
-Model of each pocket (region between two troughs, or trough and skirt):
-  * trapped gas, isothermal:  p * V = const   (Boyle's law) while sealed
-  * front pocket: if p > p_amb, fluid vents out until p = p_amb (one-way)
-  * every pocket touches the side skirts, which leak slowly:
-        d(pV)/dt = (p_amb V - pV) / TAU_LEAK
-  * pressure cannot drop below the vapour pressure of water (cavitation)
-  * adhesive force = sum over pockets of (p_amb - p) * pocket footprint area
-
-Motor schedule follows the tension-test in Fig. 3: off -> on -> off.
-
-Run:  python pressure_graph.py           -> live window
-      python pressure_graph.py --save    -> pressure_graph.gif
-"""
-
 import argparse
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib import cm, colors
 
-# ---------------- parameters (replace with measured SnailBot values) ----------------
 L = 0.060            # length of the wavy foot section [m]
 PITCH = 0.015        # helix pitch 2*pi*q [m]
 q = PITCH / (2 * np.pi)

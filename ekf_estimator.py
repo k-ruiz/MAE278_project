@@ -1,32 +1,7 @@
-"""
-Data: tension-test spreadsheet, column 1 = time [min], column 2 = force [N],
-      motor off (A) -> on (B) -> off (C).
-Input u_k = motor on/off (1 in region B, 0 in region C).
-Output y_k = measured adhesive force F_k (sensor offset removed).
-
-Estimator 1 - motor on (region B): WAVE EKF
-    x = [theta, c0, a1, b1, ..., a4, b4]
-        theta = wave phase, c0, a_j, b_j = force-wave shape
-    f:  theta_k = theta_{k-1} + u w dt + noise,  others = previous + noise
-        w = N pi / 30 is a known constant (N_MOTOR = 39.1 RPM), not estimated
-    h:  y = c0 + sum_j (a_j cos(j theta) + b_j sin(j theta)) + v
-
-Estimator 2 - motor off (region C): HOLDING-FORCE EKF
-    x = [x1, x2, Finf, tau1, tau2]
-    f:  x1_k = x1 - dt x1/tau1,  x2_k = x2 - dt x2/tau2,  others constant  (+ noise)
-    h:  y = Finf - x1 - x2 + v
-    -> sustained adhesion Finf [N], settling times tau1, tau2 [s]
-
-Estimator 3 - motor on and off: PRESSURE MODEL EKF (physical model from the proposal)
-    x = [P, V],  P' = -(P/V)V' + (P_amb - P)/tau,  V' = (W A q N pi/30)[sin(a/q - phi) - sin(b/q - phi)]
-    y = A_f (P_amb - P).  Set the robot geometry in GEOM below.
-
-"""
-
 import sys
 import numpy as np
 
-try:                                   # Windows consoles: avoid crashes on special characters
+try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
     pass
@@ -53,7 +28,6 @@ GEOM = dict(
 )
 
 
-# ----------------------------------------------------------------- data
 def load(path):
     ws = openpyxl.load_workbook(path, data_only=True, read_only=True).worksheets[0]
     d = np.array([r[:2] for r in ws.iter_rows(min_row=2, values_only=True)
